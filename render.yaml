@@ -2,7 +2,7 @@ services:
   - type: web
     name: neosapien-quantum-grid-backend
     runtime: go
-    repo: https://github.com/yourusername/neosapien-quantum-grid.git
+    repo: https://github.com/prakhau143/4_in_row.git
     rootDir: backend
     buildCommand: go build -o bin/main .
     startCommand: ./bin/main
