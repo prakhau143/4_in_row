@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #game-root {
+  height: 100%;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#game-root {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 30% 20%, rgba(122, 240, 255, 0.12), transparent 55%),
+              radial-gradient(1200px 800px at 70% 70%, rgba(255, 79, 216, 0.10), transparent 60%),
+              #05060a;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.neon-text {
+  text-shadow: 0 0 16px rgba(122,240,255,0.35), 0 0 30px rgba(255,79,216,0.15);
+}
+
+.glass {
+  background: rgba(10, 14, 24, 0.72);
+  border: 1px solid rgba(120, 240, 255, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.game-ui {
+  position: relative;
+  z-index: 2;
+}
+
+.board-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: calc(100vh - 220px);
+}
+
+ .app-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(320px, 1fr) 260px;
+  gap: 24px;
+  align-items: start;
+  width: min(1200px, 100%);
+ }
+
+ @media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+ }
+
+ .stats-panel {
+  width: 100%;
+  min-width: 260px;
+  background: rgba(15, 20, 30, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+ }
+
+ .controls-panel {
+  background: rgba(15, 20, 30, 0.75);
+  border: 1px solid rgba(120, 240, 255, 0.16);
+  border-radius: 14px;
+  padding: 16px;
+  backdrop-filter: blur(14px);
+ }
+
+ .panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  text-shadow: 0 0 16px rgba(122,240,255,0.30), 0 0 30px rgba(255,79,216,0.12);
+ }
+
+ .stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 12px;
+ }
+
+ .stats-table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+ }
+
+ .stats-table tbody td {
+  padding: 10px 4px;
+  font-size: 14px;
+  color: #e5e7eb;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+ }
+
+ .stats-table td:first-child,
+ .stats-table th:first-child {
+  text-align: left;
+  padding-left: 6px;
+  width: 45%;
+  white-space: nowrap;
+ }
+
+ .stats-table th:not(:first-child),
+ .stats-table td:not(:first-child) {
+  width: 18%;
+ }
+
+ .stats-table tbody tr:nth-child(1) td:first-child {
+  color: #22d3ee;
+ }
+
+ .stats-table tbody tr:nth-child(2) td:first-child {
+  color: #e879f9;
+ }
+
+ .control-btn {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(120, 240, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 12px 14px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: background 120ms ease, border-color 120ms ease;
+ }
+
+ .control-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(122, 240, 255, 0.45);
+ }
+
+ .control-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+ }
+
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+
+  width: min(92vw, 640px);
+  aspect-ratio: 7 / 6;
+
+  background: #0b0f14;
+  border-radius: 14px;
+  padding: 12px;
+
+  box-shadow: 0 0 25px rgba(0,0,0,0.8);
+
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+@media (min-width: 1024px) {
+  .board {
+    width: 640px;
+  }
+}
+
+.cell {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1f2933;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+.cell.user {
+  background: #22d3ee;
+}
+
+.cell.ai {
+  background: #d946ef;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.cell.fall {
+  animation: drop 0.35s ease-out forwards;
+}
+
+.result-modal {
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.6);
+}
+
+.result-card {
+  background: linear-gradient(145deg, #0b0f1a, #111827);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(168,85,247,0.4);
+}
